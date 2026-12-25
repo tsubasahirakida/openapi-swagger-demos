@@ -1,0 +1,56 @@
+openapi: 3.1.2
+info:
+  title: 定義していないスコープを書いた
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security:
+  - bearerAuth: []
+paths:
+  /events:
+    post:
+      operationId: createEvent
+      summary: 勉強会を作成する
+      security:
+        - oauth: [events:admin]
+      responses:
+        "201":
+          description: 作成した
+        "401":
+          description: 認証が必要
+  /sessions:
+    get:
+      operationId: getSession
+      summary: ログイン中の利用者を確かめる
+      security:
+        - apiKeyAuth: []
+        - oidc: [openid]
+      responses:
+        "200":
+          description: 利用者
+        "401":
+          description: 認証が必要
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+    oauth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://auth.example.com/authorize
+          tokenUrl: https://auth.example.com/token
+          scopes:
+            events:write: 勉強会を作成、変更する
+    oidc:
+      type: openIdConnect
+      openIdConnectUrl: https://auth.example.com/.well-known/openid-configuration

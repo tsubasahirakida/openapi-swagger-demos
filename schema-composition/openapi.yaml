@@ -1,0 +1,362 @@
+openapi: 3.1.2
+info:
+  title: 勉強会の予約 API
+  description: 勉強会の一覧、作成、予約、取り消しを行う API。
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+    description: この仕様ファイルを配るサーバー
+security: []
+tags:
+  - name: events
+    description: 勉強会
+  - name: reservations
+    description: 予約
+paths:
+  /events:
+    get:
+      tags: [events]
+      operationId: listEvents
+      summary: 勉強会の一覧を取得する
+      parameters:
+        - name: limit
+          in: query
+          description: 返す件数の上限
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: tag
+          in: query
+          description: 指定したタグを持つ勉強会に絞る
+          schema:
+            type: array
+            maxItems: 5
+            uniqueItems: true
+            items:
+              type: string
+              pattern: ^[a-z-]+$
+      responses:
+        "200":
+          description: 勉強会の一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Event"
+              examples:
+                one:
+                  summary: 1件だけの一覧
+                  value:
+                    - id: evt_1
+                      title: API 設計の勉強会
+                      capacity: 20
+                      reservedCount: 20
+                      startsAt: "2027-02-10T19:00:00+09:00"
+                      venue: { kind: online, url: "https://example.com/meet" }
+        "422":
+          $ref: "#/components/responses/ValidationError"
+          description: クエリの誤り
+        default:
+          $ref: "#/components/responses/UnexpectedError"
+    post:
+      tags: [events]
+      operationId: createEvent
+      summary: 勉強会を作成する
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewEvent"
+            examples:
+              basic:
+                value:
+                  title: API 設計の勉強会
+                  capacity: 20
+                  startsAt: "2027-02-10T19:00:00+09:00"
+                  venue: { kind: online, url: "https://example.com/meet" }
+      responses:
+        "201":
+          description: 作成した勉強会
+          headers:
+            Location:
+              description: 作成した勉強会の URL
+              required: true
+              schema: { type: string }
+              example: /events/evt_2
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+              examples:
+                created:
+                  value:
+                    id: evt_2
+                    title: API 設計の勉強会
+                    capacity: 20
+                    reservedCount: 0
+                    startsAt: "2027-02-10T19:00:00+09:00"
+                    venue: { kind: online, url: "https://example.com/meet" }
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        default:
+          $ref: "#/components/responses/UnexpectedError"
+  /events/{eventId}:
+    parameters:
+      - $ref: "#/components/parameters/EventId"
+    get:
+      tags: [events]
+      operationId: getEvent
+      summary: 勉強会を1件取得する
+      responses:
+        "200":
+          description: 勉強会
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+              examples:
+                full:
+                  summary: 満席の勉強会
+                  value:
+                    id: evt_1
+                    title: API 設計の勉強会
+                    capacity: 20
+                    reservedCount: 20
+                    startsAt: "2027-02-10T19:00:00+09:00"
+                    venue: { kind: online, url: "https://example.com/meet" }
+        "404":
+          $ref: "#/components/responses/NotFound"
+          description: 勉強会がない
+        default:
+          $ref: "#/components/responses/UnexpectedError"
+  /events/{eventId}/reservations:
+    parameters:
+      - $ref: "#/components/parameters/EventId"
+    post:
+      tags: [reservations]
+      operationId: createReservation
+      summary: 勉強会を予約する
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewReservation"
+            examples:
+              basic:
+                value:
+                  attendeeName: 山田花子
+      responses:
+        "201":
+          description: 作成した予約
+          headers:
+            Location:
+              description: 作成した予約の URL
+              required: true
+              schema: { type: string }
+              example: /reservations/rsv_1
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Reservation"
+              examples:
+                created:
+                  value:
+                    id: rsv_1
+                    eventId: evt_1
+                    attendeeName: 山田花子
+                    status: reserved
+                    cancelledAt: null
+        "404":
+          $ref: "#/components/responses/NotFound"
+          description: 勉強会がない
+        "409":
+          description: 予約できない状態
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+              examples:
+                eventFull:
+                  summary: 満席
+                  value:
+                    type: https://example.com/problems/event-full
+                    title: Event is full
+                    status: 409
+                    detail: 定員に達しました
+                alreadyReserved:
+                  summary: 予約ずみ
+                  value:
+                    type: https://example.com/problems/already-reserved
+                    title: Already reserved
+                    status: 409
+                    detail: すでに申し込んでいます
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        default:
+          $ref: "#/components/responses/UnexpectedError"
+  /reservations/{reservationId}/cancel:
+    parameters:
+      - name: reservationId
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags: [reservations]
+      operationId: cancelReservation
+      summary: 予約を取り消す
+      responses:
+        "204":
+          description: 取り消した
+        "404":
+          $ref: "#/components/responses/NotFound"
+          description: 予約がない
+        default:
+          $ref: "#/components/responses/UnexpectedError"
+components:
+  parameters:
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      schema:
+        type: string
+  schemas:
+    Event:
+      type: object
+      required: [id, title, capacity, reservedCount, startsAt, venue]
+      properties:
+        id:
+          type: string
+          readOnly: true
+          pattern: ^evt_[0-9]+$
+          examples: [evt_1]
+        title: { type: string, minLength: 1, maxLength: 100 }
+        capacity: { type: integer, minimum: 1, maximum: 1000 }
+        reservedCount: { type: integer, readOnly: true, minimum: 0, maximum: 1000 }
+        startsAt:
+          type: string
+          format: date-time
+          examples: ["2027-02-10T19:00:00+09:00"]
+        venue:
+          $ref: "#/components/schemas/Venue"
+    Venue:
+      oneOf:
+        - $ref: "#/components/schemas/OnlineVenue"
+        - $ref: "#/components/schemas/OnsiteVenue"
+      discriminator:
+        propertyName: kind
+        mapping:
+          online: "#/components/schemas/OnlineVenue"
+          onsite: "#/components/schemas/OnsiteVenue"
+    OnlineVenue:
+      type: object
+      required: [kind, url]
+      properties:
+        kind: { type: string, const: online }
+        url: { type: string, format: uri }
+    OnsiteVenue:
+      type: object
+      required: [kind, address]
+      properties:
+        kind: { type: string, const: onsite }
+        address: { type: string, minLength: 1 }
+    NewEvent:
+      type: object
+      required: [title, capacity, startsAt, venue]
+      additionalProperties: false
+      properties:
+        title: { type: string, minLength: 1, maxLength: 100 }
+        capacity: { type: integer, minimum: 1, maximum: 1000 }
+        startsAt: { type: string, format: date-time }
+        venue:
+          $ref: "#/components/schemas/Venue"
+    Reservation:
+      type: object
+      required: [id, eventId, attendeeName, status, cancelledAt]
+      properties:
+        id: { type: string, readOnly: true }
+        eventId: { type: string }
+        attendeeName: { type: string }
+        status: { type: string, enum: [reserved, cancelled] }
+        cancelledAt:
+          type: [string, "null"]
+          format: date-time
+          description: 取り消した日時。取り消していなければ null
+    NewReservation:
+      type: object
+      required: [attendeeName]
+      additionalProperties: false
+      properties:
+        attendeeName:
+          type: string
+          minLength: 1
+          maxLength: 50
+          pattern: '\S'
+        attendeeEmail: { type: string, format: email, maxLength: 254 }
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+  responses:
+    NotFound:
+      description: 対象がない
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            notFound:
+              value:
+                type: about:blank
+                title: Not Found
+                status: 404
+    ValidationError:
+      description: 本文の誤り
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            invalidInput:
+              value:
+                type: https://example.com/problems/validation-error
+                title: Invalid input
+                status: 422
+    TooManyRequests:
+      description: 要求が多すぎる
+      headers:
+        Retry-After:
+          description: 次に送ってよくなるまでの秒数
+          schema: { type: integer }
+          example: 60
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+          examples:
+            tooManyRequests:
+              value:
+                type: about:blank
+                title: Too Many Requests
+                status: 429
+    UnexpectedError:
+      description: そのほかのエラー
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"

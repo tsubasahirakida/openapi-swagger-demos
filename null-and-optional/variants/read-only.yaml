@@ -1,0 +1,45 @@
+openapi: 3.1.2
+info:
+  title: readOnly と writeOnly で1つのスキーマにする
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /accounts:
+    post:
+      operationId: createAccount
+      summary: アカウントを作る
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Account"
+      responses:
+        "201":
+          description: 作ったアカウント
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+              examples:
+                created:
+                  value:
+                    id: acc_1
+                    name: 山田花子
+                    password: secret-example
+        "422":
+          description: 本文の誤り
+components:
+  schemas:
+    Account:
+      type: object
+      required: [id, name, password]
+      properties:
+        id: { type: string, readOnly: true }
+        name: { type: string }
+        password: { type: string, writeOnly: true }

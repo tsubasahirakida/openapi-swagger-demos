@@ -1,0 +1,42 @@
+openapi: 3.1.2
+info:
+  title: required を足した oneOf
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /venues:
+    post:
+      operationId: createVenue
+      summary: 会場を送る
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Venue"
+      responses:
+        "201":
+          description: 受け付けた
+        "422":
+          description: 本文の誤り
+components:
+  schemas:
+    Venue:
+      oneOf:
+        - $ref: "#/components/schemas/OnlineVenue"
+        - $ref: "#/components/schemas/OnsiteVenue"
+    OnlineVenue:
+      type: object
+      required: [url]
+      properties:
+        url: { type: string }
+    OnsiteVenue:
+      type: object
+      required: [address]
+      properties:
+        address: { type: string }

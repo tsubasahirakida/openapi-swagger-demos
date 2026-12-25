@@ -1,0 +1,39 @@
+openapi: 3.1.2
+info:
+  title: format の名前を打ち間違えた
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events/{eventId}/reservations:
+    parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      operationId: createReservation
+      summary: 勉強会を予約する
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [attendeeEmail]
+              properties:
+                attendeeEmail:
+                  type: string
+                  format: e-mail
+      responses:
+        "201":
+          description: 作成した予約
+        "404":
+          description: 勉強会がない
+        "422":
+          description: 本文の誤り

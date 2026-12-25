@@ -9,6 +9,10 @@ Zenn の本『OpenAPI を「1枚の yaml」から学ぶ』のデモです。章�
 | [paths-and-parameters](./paths-and-parameters) | 3. パスとパラメータ |
 | [request-and-response](./request-and-response) | 4. リクエスト本文と応答 |
 | [ref-and-components](./ref-and-components) | 5. $ref と components |
+| [schema-basics](./schema-basics) | 6. スキーマの基本 |
+| [null-and-optional](./null-and-optional) | 7. 「ない」と「null」を書き分ける |
+| [schema-composition](./schema-composition) | 8. allOf / oneOf / anyOf と discriminator |
+| [security](./security) | 9. 認証を書く |
 
 各フォルダの `openapi.yaml` は、その章の終わりの状態です。`broken/` はわざと間違えたファイル、`variants/` は指定を変えて動きを比べるファイルです。
 
@@ -26,7 +30,7 @@ npm run demo
 
 ## npm のインストールスクリプト
 
-`package.json` の `allowScripts` で、`@scarf/scarf` と `fsevents` のインストールスクリプトを実行しない指定にしています。npm 11 が出す、未承認のスクリプトの警告も出なくなります。
+`package.json` の `allowScripts` で、`@scarf/scarf` と `fsevents`（Orval を使う章は `esbuild` も）のインストールスクリプトを実行しない指定にしています。npm 11 が出す、未承認のスクリプトの警告も出なくなります。
 
 ## 利用状況の送信
 

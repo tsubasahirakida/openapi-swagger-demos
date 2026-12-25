@@ -1,0 +1,43 @@
+openapi: 3.1.2
+info:
+  title: security の OR と AND
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+paths:
+  /either:
+    post:
+      operationId: callEither
+      summary: どちらか1つで呼べる
+      security:
+        - bearerAuth: []
+        - apiKeyAuth: []
+      responses:
+        "201":
+          description: 受け付けた
+        "401":
+          description: 認証が必要
+  /both:
+    post:
+      operationId: callBoth
+      summary: 両方が必要
+      security:
+        - bearerAuth: []
+          apiKeyAuth: []
+      responses:
+        "201":
+          description: 受け付けた
+        "401":
+          description: 認証が必要
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key

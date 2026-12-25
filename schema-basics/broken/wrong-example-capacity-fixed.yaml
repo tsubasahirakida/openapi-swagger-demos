@@ -1,0 +1,43 @@
+openapi: 3.1.2
+info:
+  title: 例がスキーマに合っていない
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events/{eventId}:
+    parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getEvent
+      summary: 勉強会を1件取得する
+      responses:
+        "200":
+          description: 勉強会
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [capacity, startsAt]
+                properties:
+                  capacity:
+                    type: integer
+                    minimum: 1
+                  startsAt:
+                    type: string
+                    format: date-time
+              examples:
+                wrong:
+                  value:
+                    capacity: 1
+                    startsAt: 明日の19時
+        "404":
+          description: 勉強会がない

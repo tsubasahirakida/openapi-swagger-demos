@@ -1,0 +1,41 @@
+openapi: 3.1.2
+info:
+  title: 外側で unevaluatedProperties を false にした
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events:
+    post:
+      operationId: createEvent
+      summary: 勉強会を作る
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewEvent"
+      responses:
+        "201":
+          description: 作った
+        "422":
+          description: 本文の誤り
+components:
+  schemas:
+    EventBase:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string }
+    NewEvent:
+      allOf:
+        - $ref: "#/components/schemas/EventBase"
+        - type: object
+          required: [capacity]
+          properties:
+            capacity: { type: integer }
+      unevaluatedProperties: false

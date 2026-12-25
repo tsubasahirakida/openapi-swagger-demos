@@ -1,0 +1,33 @@
+openapi: 3.1.2
+info:
+  title: required を項目の中に書いた
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events:
+    post:
+      operationId: createEvent
+      summary: 勉強会を作成する
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  required: true
+                capacity:
+                  type: integer
+                  required: true
+      responses:
+        "201":
+          description: 作成した
+        "422":
+          description: 本文の誤り

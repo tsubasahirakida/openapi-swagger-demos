@@ -1,0 +1,31 @@
+{
+  "name": "null-and-optional",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "lint": "npm run lint:redocly && npm run lint:spectral",
+    "lint:redocly": "REDOCLY_TELEMETRY=off redocly lint openapi.yaml",
+    "lint:spectral": "spectral lint openapi.yaml",
+    "mock": "prism mock openapi.yaml",
+    "mock:dynamic": "prism mock openapi.yaml --dynamic --seed 1",
+    "types": "orval",
+    "demo": "node scripts/demo.mjs"
+  },
+  "scarfSettings": {
+    "enabled": false
+  },
+  "allowScripts": {
+    "@scarf/scarf": false,
+    "esbuild": false,
+    "fsevents": false
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.99.0",
+    "@stoplight/prism-cli": "5.16.0",
+    "@stoplight/spectral-cli": "6.17.1",
+    "orval": "8.55.0"
+  }
+}
