@@ -5,10 +5,16 @@ Zenn の本『OpenAPI を「1枚の yaml」から学ぶ』のデモです。章�
 | フォルダ | 章 |
 | --- | --- |
 | [swagger-and-openapi](./swagger-and-openapi) | 1. Swagger と OpenAPI は何が違うのか |
+| [document-structure](./document-structure) | 2. 仕様ファイルの全体像 |
+| [paths-and-parameters](./paths-and-parameters) | 3. パスとパラメータ |
+| [request-and-response](./request-and-response) | 4. リクエスト本文と応答 |
+| [ref-and-components](./ref-and-components) | 5. $ref と components |
+
+各フォルダの `openapi.yaml` は、その章の終わりの状態です。`broken/` はわざと間違えたファイル、`variants/` は指定を変えて動きを比べるファイルです。
 
 ## 動かし方
 
-Node.js 24.18.0 以上を使います（第1章の Prism 5.16.0 の要件）。
+Node.js 24.18.0 以上を使います（Prism 5.16.0 の要件）。章のフォルダに移って実行します。第1章の例です。
 
 ```bash
 cd swagger-and-openapi

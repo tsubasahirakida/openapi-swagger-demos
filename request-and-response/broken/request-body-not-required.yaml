@@ -1,0 +1,55 @@
+# openapi.yaml の予約の操作を抜き出し、requestBody の required: true を消したファイル
+openapi: 3.1.2
+info:
+  title: 勉強会の予約 API
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events/{eventId}/reservations:
+    parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      operationId: createReservation
+      summary: 勉強会を予約する
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [attendeeName]
+              properties:
+                attendeeName: { type: string }
+      responses:
+        "201":
+          description: 作成した予約
+          content:
+            application/json:
+              schema:
+                type: object
+              examples:
+                created:
+                  value:
+                    id: rsv_1
+                    eventId: evt_1
+                    attendeeName: 山田花子
+        "422":
+          description: 本文の誤り
+          content:
+            application/problem+json:
+              schema:
+                type: object
+              examples:
+                invalidBody:
+                  value:
+                    type: https://example.com/problems/validation-error
+                    title: Invalid input
+                    status: 422

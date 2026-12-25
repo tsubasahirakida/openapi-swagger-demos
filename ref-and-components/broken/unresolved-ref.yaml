@@ -1,0 +1,30 @@
+openapi: 3.1.2
+info:
+  title: $ref の指す先を打ち間違える
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events:
+    get:
+      operationId: listEvents
+      summary: 勉強会の一覧を取得する
+      responses:
+        "200":
+          description: 勉強会の一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Events"
+        "422":
+          description: 入力の誤り
+components:
+  schemas:
+    Event:
+      type: object

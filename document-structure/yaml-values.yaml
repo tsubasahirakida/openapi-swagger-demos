@@ -1,0 +1,12 @@
+openapi: 3.1.2
+info:
+  title: YAML の値の型を確かめる
+  version: 1.0.0
+paths: {}
+x-values:
+  plainNull: null
+  plainNo: no
+  plainTrue: true
+  plainVersion: 1.10
+  quotedNull: "null"
+  quotedVersion: "1.10"

@@ -1,0 +1,37 @@
+openapi: 3.1.2
+info:
+  title: $ref の隣の項目を確かめる
+  version: 1.0.0
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+servers:
+  - url: /
+security: []
+paths:
+  /events:
+    post:
+      operationId: createEvent
+      summary: 勉強会を作成する
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [capacity]
+              properties:
+                capacity:
+                  $ref: "#/components/schemas/Capacity"
+                  description: この API では100人まで
+                  maximum: 100
+      responses:
+        "201":
+          description: 作成した
+        "422":
+          description: 本文の誤り
+components:
+  schemas:
+    Capacity:
+      type: integer
+      minimum: 1
