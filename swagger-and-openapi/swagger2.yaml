@@ -1,0 +1,45 @@
+swagger: "2.0"
+info:
+  title: 勉強会の予約 API
+  version: 1.0.0
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+host: localhost:4010
+basePath: /
+schemes: [http]
+produces: [application/json]
+security: []
+paths:
+  /events/{eventId}:
+    get:
+      operationId: getEvent
+      summary: 勉強会を1件取得する
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          type: string
+      responses:
+        "200":
+          description: 勉強会
+          schema:
+            type: object
+            required: [id, title, capacity, reservedCount]
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+              capacity:
+                type: integer
+              reservedCount:
+                type: integer
+          examples:
+            application/json:
+              id: evt_1
+              title: API 設計の勉強会
+              capacity: 20
+              reservedCount: 20
+        "404":
+          description: 勉強会がない
