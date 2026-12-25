@@ -1,0 +1,25 @@
+{
+  "name": "lint",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "lint": "npm run lint:redocly && npm run lint:spectral",
+    "lint:redocly": "REDOCLY_TELEMETRY=off redocly lint openapi.yaml",
+    "lint:spectral": "spectral lint openapi.yaml",
+    "demo": "node scripts/demo.mjs"
+  },
+  "scarfSettings": {
+    "enabled": false
+  },
+  "allowScripts": {
+    "@scarf/scarf": false,
+    "fsevents": false
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.99.0",
+    "@stoplight/spectral-cli": "6.17.1"
+  }
+}

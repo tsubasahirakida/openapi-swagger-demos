@@ -1,0 +1,42 @@
+extends:
+  - recommended
+rules:
+  # operationId は camelCase
+  rule/operation-id-camel-case:
+    subject:
+      type: Operation
+      property: operationId
+    assertions:
+      casing: camelCase
+    severity: error
+    message: operationId は camelCase で書く
+
+  # 4xx、5xx、default の応答は application/problem+json を持つ
+  rule/error-response-media-type:
+    subject:
+      type: Response
+      matchParentKeys: /^([45]\d\d|default)$/
+      property: content
+    assertions:
+      defined: true
+      schema:
+        type: object
+        required: [application/problem+json]
+    severity: error
+    message: エラー応答は application/problem+json で返す
+
+  # 上の応答の schema は Problem を指す
+  rule/error-response-schema:
+    where:
+      - subject:
+          type: Response
+          matchParentKeys: /^([45]\d\d|default)$/
+        assertions:
+          defined: true
+    subject:
+      type: MediaType
+      property: schema
+    assertions:
+      ref: /schemas\/Problem$/
+    severity: error
+    message: エラー応答の schema は Problem を $ref で指す

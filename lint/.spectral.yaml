@@ -1,0 +1,49 @@
+extends: ['spectral:oas']
+rules:
+  # 使わないルールは、理由を書いて切る
+  # 問い合わせ先は、この API では公開しない
+  info-contact: off
+  # 操作の説明は summary で足りる
+  operation-description: off
+
+  # operationId は camelCase
+  operation-id-camel-case:
+    message: operationId は camelCase で書く
+    severity: error
+    given: $.paths[*][get,put,post,delete,options,head,patch,trace].operationId
+    then:
+      function: casing
+      functionOptions:
+        type: camel
+
+  # 4xx、5xx、default の応答は application/problem+json を持つ
+  error-response-media-type:
+    message: エラー応答は application/problem+json で返す
+    severity: error
+    given: $.paths[*][*].responses[?(@property.match(/^([45]\d\d|default)$/))]
+    then:
+      field: content
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [application/problem+json]
+
+  # 上の応答の schema は Problem を指す
+  error-response-schema:
+    message: エラー応答の schema は Problem を $ref で指す
+    severity: error
+    # $ref を展開する前の文書を見る
+    resolved: false
+    given:
+      - $.paths[*][*].responses[?(@property.match(/^([45]\d\d|default)$/))].content[*].schema
+      - $.components.responses[*].content[*].schema
+    then:
+      # $ref がないスキーマも指摘したいので、required を書く
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [$ref]
+          properties:
+            $ref: { type: string, pattern: schemas/Problem$ }

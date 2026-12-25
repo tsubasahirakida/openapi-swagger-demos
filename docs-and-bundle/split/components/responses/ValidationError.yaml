@@ -1,0 +1,11 @@
+description: 本文の誤り
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml
+    examples:
+      invalidInput:
+        value:
+          type: https://example.com/problems/validation-error
+          title: Invalid input
+          status: 422

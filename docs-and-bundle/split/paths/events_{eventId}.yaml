@@ -1,0 +1,32 @@
+parameters:
+  - $ref: ../components/parameters/EventId.yaml
+get:
+  tags:
+    - events
+  operationId: getEvent
+  summary: 勉強会を1件取得する
+  security: []
+  responses:
+    '200':
+      description: 勉強会
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Event.yaml
+          examples:
+            full:
+              summary: 満席の勉強会
+              value:
+                id: evt_1
+                title: API 設計の勉強会
+                capacity: 20
+                reservedCount: 20
+                startsAt: '2027-02-10T19:00:00+09:00'
+                venue:
+                  kind: online
+                  url: https://example.com/meet
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+      description: 勉強会がない
+    default:
+      $ref: ../components/responses/UnexpectedError.yaml

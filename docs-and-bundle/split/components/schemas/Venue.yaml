@@ -1,0 +1,8 @@
+oneOf:
+  - $ref: ./OnlineVenue.yaml
+  - $ref: ./OnsiteVenue.yaml
+discriminator:
+  propertyName: kind
+  mapping:
+    online: ./OnlineVenue.yaml
+    onsite: ./OnsiteVenue.yaml

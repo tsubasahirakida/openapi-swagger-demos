@@ -1,0 +1,41 @@
+openapi: 3.1.2
+info:
+  title: 操作ごとに付けて、1つ書き忘れた
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+paths:
+  /events:
+    post:
+      operationId: createEvent
+      summary: 勉強会を作成する
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: 作成した
+        "401":
+          description: 認証が必要
+  /reservations/{reservationId}/cancel:
+    parameters:
+      - name: reservationId
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      operationId: cancelReservation
+      summary: 予約を取り消す
+      responses:
+        "204":
+          description: 取り消した
+        "401":
+          description: 認証が必要
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

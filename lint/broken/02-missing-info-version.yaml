@@ -1,0 +1,49 @@
+openapi: 3.1.2
+info:
+  title: 勉強会の予約 API
+  description: 勉強会の一覧、作成、予約、取り消しを行う API。
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+    description: この仕様ファイルを配るサーバー
+security: []
+paths:
+  /events/{eventId}:
+    get:
+      operationId: getEvent
+      summary: 勉強会を1件取得する
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 勉強会
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, title, capacity, reservedCount]
+                properties:
+                  id:
+                    type: string
+                  title:
+                    type: string
+                  capacity:
+                    type: integer
+                  reservedCount:
+                    type: integer
+              examples:
+                full:
+                  summary: 満席の勉強会
+                  value:
+                    id: evt_1
+                    title: API 設計の勉強会
+                    capacity: 20
+                    reservedCount: 20
+        "404":
+          description: 勉強会がない

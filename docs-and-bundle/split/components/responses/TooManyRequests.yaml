@@ -1,0 +1,17 @@
+description: 要求が多すぎる
+headers:
+  Retry-After:
+    description: 次に送ってよくなるまでの秒数
+    schema:
+      type: integer
+    example: 60
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml
+    examples:
+      tooManyRequests:
+        value:
+          type: about:blank
+          title: Too Many Requests
+          status: 429

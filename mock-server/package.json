@@ -1,0 +1,26 @@
+{
+  "name": "mock-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "lint": "REDOCLY_TELEMETRY=off redocly lint openapi.yaml",
+    "mock": "prism mock openapi.yaml",
+    "mock:dynamic": "prism mock openapi.yaml --dynamic",
+    "client": "node client/app.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "scarfSettings": {
+    "enabled": false
+  },
+  "allowScripts": {
+    "@scarf/scarf": false,
+    "fsevents": false
+  },
+  "devDependencies": {
+    "@redocly/cli": "2.99.0",
+    "@stoplight/prism-cli": "5.16.0"
+  }
+}

@@ -1,0 +1,11 @@
+type: object
+required:
+  - kind
+  - url
+properties:
+  kind:
+    type: string
+    const: online
+  url:
+    type: string
+    format: uri

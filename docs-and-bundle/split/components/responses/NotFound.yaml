@@ -1,0 +1,11 @@
+description: 対象がない
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml
+    examples:
+      notFound:
+        value:
+          type: about:blank
+          title: Not Found
+          status: 404

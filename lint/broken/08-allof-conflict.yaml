@@ -1,0 +1,39 @@
+openapi: 3.1.2
+info:
+  title: allOf で矛盾する条件を重ねた
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events:
+    post:
+      operationId: createEvent
+      summary: 勉強会を作る
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [capacity]
+              properties:
+                capacity:
+                  allOf:
+                    - $ref: "#/components/schemas/Capacity"
+                    - type: integer
+                      minimum: 100
+      responses:
+        "201":
+          description: 作った
+        "422":
+          description: 本文の誤り
+components:
+  schemas:
+    Capacity:
+      type: integer
+      minimum: 1
+      maximum: 50

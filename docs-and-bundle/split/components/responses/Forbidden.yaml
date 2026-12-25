@@ -1,0 +1,11 @@
+description: 権限がない
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml
+    examples:
+      forbidden:
+        value:
+          type: about:blank
+          title: Forbidden
+          status: 403

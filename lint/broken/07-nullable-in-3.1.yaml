@@ -1,0 +1,35 @@
+openapi: 3.1.2
+info:
+  title: nullable の書き方
+  version: 1.0.0
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+servers:
+  - url: /
+security: []
+paths:
+  /samples:
+    post:
+      operationId: createSample
+      summary: null を送る
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Sample"
+      responses:
+        "201":
+          description: 受け付けた
+        "422":
+          description: 本文の誤り
+components:
+  schemas:
+    Sample:
+      type: object
+      required: [cancelledAt]
+      properties:
+        cancelledAt:
+          type: string
+          nullable: true

@@ -1,0 +1,35 @@
+{
+  "name": "beyond-openapi",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "typespec": "tsp compile typespec",
+    "mcp": "orval",
+    "demo": "node scripts/demo.mjs"
+  },
+  "scarfSettings": {
+    "enabled": false
+  },
+  "allowScripts": {
+    "@scarf/scarf": false,
+    "esbuild": false,
+    "fsevents": false
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@redocly/cli": "2.99.0",
+    "@stoplight/prism-cli": "5.16.0",
+    "@typespec/compiler": "1.19.0",
+    "@typespec/http": "1.19.0",
+    "@typespec/openapi": "1.19.0",
+    "@typespec/openapi3": "1.19.0",
+    "orval": "8.55.0",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "zod": "4.6.7"
+  }
+}

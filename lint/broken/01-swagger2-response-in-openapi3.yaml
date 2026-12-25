@@ -1,0 +1,38 @@
+# 間違い：openapi: 3.1.2 の応答に、2.0 の書き方（schema を直接置く）を混ぜている
+openapi: 3.1.2
+info:
+  title: 勉強会の予約 API
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events/{eventId}:
+    get:
+      operationId: getEvent
+      summary: 勉強会を1件取得する
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 勉強会
+          schema:
+            type: object
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+          examples:
+            application/json:
+              id: evt_1
+              title: API 設計の勉強会
+        "404":
+          description: 勉強会がない

@@ -1,0 +1,25 @@
+parameters:
+  - name: reservationId
+    in: path
+    required: true
+    schema:
+      type: string
+post:
+  tags:
+    - reservations
+  operationId: cancelReservation
+  summary: 予約を取り消す
+  description: 自分の予約だけを取り消せる。他人の予約は、ない予約と同じ 404 を返す。
+  responses:
+    '204':
+      description: 取り消した
+    '401':
+      $ref: ../components/responses/Unauthorized.yaml
+    '403':
+      $ref: ../components/responses/Forbidden.yaml
+      description: 予約を見られるが、取り消せない（主催者など）
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+      description: 予約がない
+    default:
+      $ref: ../components/responses/UnexpectedError.yaml

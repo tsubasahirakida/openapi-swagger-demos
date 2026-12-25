@@ -1,0 +1,27 @@
+openapi: 3.2.0
+info:
+  title: 勉強会の予約 API
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events/stream:
+    get:
+      operationId: streamEvents
+      summary: 勉強会の更新を流し続ける
+      responses:
+        "200":
+          description: 1行に1件の JSON
+          content:
+            application/jsonl:
+              itemSchema:
+                type: object
+                required: [id]
+                properties:
+                  id: { type: string, examples: [evt_1] }
+        "404":
+          description: 更新を配信していない

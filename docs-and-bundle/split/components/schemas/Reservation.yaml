@@ -1,0 +1,26 @@
+type: object
+required:
+  - id
+  - eventId
+  - attendeeName
+  - status
+  - cancelledAt
+properties:
+  id:
+    type: string
+    readOnly: true
+  eventId:
+    type: string
+  attendeeName:
+    type: string
+  status:
+    type: string
+    enum:
+      - reserved
+      - cancelled
+  cancelledAt:
+    type:
+      - string
+      - 'null'
+    format: date-time
+    description: 取り消した日時。取り消していなければ null

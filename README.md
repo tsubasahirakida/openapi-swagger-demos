@@ -13,6 +13,12 @@ Zenn の本『OpenAPI を「1枚の yaml」から学ぶ』のデモです。章�
 | [null-and-optional](./null-and-optional) | 7. 「ない」と「null」を書き分ける |
 | [schema-composition](./schema-composition) | 8. allOf / oneOf / anyOf と discriminator |
 | [security](./security) | 9. 認証を書く |
+| [versions](./versions) | 10. 2.0 / 3.0 / 3.1 / 3.2 の違い |
+| [lint](./lint) | 11. lint で書き方をそろえる |
+| [mock-server](./mock-server) | 12. モックサーバーで実装前に動かす |
+| [code-generation](./code-generation) | 13. クライアントを生成する |
+| [docs-and-bundle](./docs-and-bundle) | 14. ドキュメントの表示とファイル分割 |
+| [beyond-openapi](./beyond-openapi) | 15. OpenAPI の周辺 |
 
 各フォルダの `openapi.yaml` は、その章の終わりの状態です。`broken/` はわざと間違えたファイル、`variants/` は指定を変えて動きを比べるファイルです。
 

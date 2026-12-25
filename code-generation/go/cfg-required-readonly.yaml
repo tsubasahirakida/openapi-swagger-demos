@@ -1,0 +1,7 @@
+# required かつ readOnly の項目を、ポインタにしない設定
+package: api
+output: ../.tmp/go-required-readonly.gen.go
+generate:
+  models: true
+compatibility:
+  disable-required-readonly-as-pointer: true

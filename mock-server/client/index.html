@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>勉強会の一覧</title>
+  </head>
+  <body>
+    <h1>勉強会の一覧</h1>
+    <ul id="events"></ul>
+    <p id="result">読み込み中</p>
+    <script type="module">
+      const baseUrl = 'http://127.0.0.1:4010'
+      const result = document.querySelector('#result')
+      try {
+        const res = await fetch(`${baseUrl}/events`)
+        const events = await res.json()
+        for (const event of events) {
+          const item = document.createElement('li')
+          item.textContent = `${event.title}（定員 ${event.capacity}）`
+          document.querySelector('#events').append(item)
+        }
+        // Authorization と Content-Type を付けるので、ブラウザは先に OPTIONS を送る
+        const reservation = await fetch(`${baseUrl}/events/evt_1/reservations`, {
+          method: 'POST',
+          headers: { Authorization: 'Bearer example-token', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ attendeeName: '山田花子' }),
+        })
+        result.textContent = `予約: ${reservation.status} Location: ${reservation.headers.get('Location')}`
+      } catch (error) {
+        result.textContent = `失敗: ${error.message}`
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+openapi: 3.1.2
+info:
+  title: 勉強会の予約 API
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /events:
+    get:
+      operationId: listEvents
+      summary: 勉強会の一覧を取得する
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tag: { type: string }
+      responses:
+        "200":
+          description: 勉強会の一覧
+        "422":
+          description: 入力の誤り

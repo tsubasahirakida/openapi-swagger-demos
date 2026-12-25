@@ -1,0 +1,143 @@
+openapi: 3.0.4
+info:
+  title: 勉強会の予約 API（版の比較用）
+  description: 予約 API の一部に、チラシ画像のアップロードを足したもの。
+  version: 1.0.0
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+servers:
+  - url: /
+security:
+  - bearerAuth: []
+tags:
+  - name: events
+    description: 勉強会
+  - name: reservations
+    description: 予約
+paths:
+  /events/{eventId}:
+    parameters:
+      - $ref: "#/components/parameters/EventId"
+    get:
+      tags: [events]
+      operationId: getEvent
+      summary: 勉強会を1件取得する
+      security: []
+      responses:
+        "200":
+          description: 勉強会
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /events/{eventId}/flyer:
+    parameters:
+      - $ref: "#/components/parameters/EventId"
+    put:
+      tags: [events]
+      operationId: uploadFlyer
+      summary: チラシ画像を登録する
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "204":
+          description: 登録した
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /events/{eventId}/reservations:
+    parameters:
+      - $ref: "#/components/parameters/EventId"
+    post:
+      tags: [reservations]
+      operationId: createReservation
+      summary: 勉強会を予約する
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewReservation"
+      responses:
+        "201":
+          description: 作成した予約
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Reservation"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      schema:
+        type: string
+  schemas:
+    Event:
+      type: object
+      required: [id, title, capacity, venue]
+      properties:
+        id:
+          type: string
+          example: evt_1
+        title:
+          type: string
+          example: API 設計の勉強会
+        capacity:
+          type: integer
+          minimum: 0
+          exclusiveMinimum: true
+          example: 20
+        venue:
+          $ref: "#/components/schemas/Venue"
+          description: 開催場所
+    Venue:
+      type: object
+      required: [kind]
+      properties:
+        kind:
+          type: string
+          enum: [online, onsite]
+          example: online
+    NewReservation:
+      type: object
+      required: [attendeeName]
+      properties:
+        attendeeName:
+          type: string
+          example: 山田花子
+    Reservation:
+      type: object
+      required: [id, attendeeName, cancelledAt]
+      properties:
+        id:
+          type: string
+          example: rsv_1
+        attendeeName:
+          type: string
+          example: 山田花子
+        cancelledAt:
+          type: string
+          format: date-time
+          nullable: true
+  responses:
+    NotFound:
+      description: 対象がない

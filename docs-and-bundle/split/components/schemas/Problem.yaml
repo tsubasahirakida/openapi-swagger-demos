@@ -1,0 +1,15 @@
+type: object
+required:
+  - type
+  - title
+  - status
+properties:
+  type:
+    type: string
+    format: uri-reference
+  title:
+    type: string
+  status:
+    type: integer
+  detail:
+    type: string

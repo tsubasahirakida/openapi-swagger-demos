@@ -1,0 +1,35 @@
+type: object
+required:
+  - id
+  - title
+  - capacity
+  - reservedCount
+  - startsAt
+  - venue
+properties:
+  id:
+    type: string
+    readOnly: true
+    pattern: ^evt_[0-9]+$
+    examples:
+      - evt_1
+  title:
+    type: string
+    minLength: 1
+    maxLength: 100
+  capacity:
+    type: integer
+    minimum: 1
+    maximum: 1000
+  reservedCount:
+    type: integer
+    readOnly: true
+    minimum: 0
+    maximum: 1000
+  startsAt:
+    type: string
+    format: date-time
+    examples:
+      - '2027-02-10T19:00:00+09:00'
+  venue:
+    $ref: ./Venue.yaml

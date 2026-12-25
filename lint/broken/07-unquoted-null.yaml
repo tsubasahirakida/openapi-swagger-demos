@@ -1,0 +1,30 @@
+openapi: 3.1.2
+info:
+  title: null を引用符なしで書いた
+  version: 1.0.0
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+security: []
+paths:
+  /samples:
+    post:
+      operationId: createSample
+      summary: null を送る
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cancelledAt]
+              properties:
+                cancelledAt:
+                  type: [string, null]
+      responses:
+        "201":
+          description: 受け付けた
+        "422":
+          description: 本文の誤り

@@ -1,0 +1,74 @@
+parameters:
+  - $ref: ../components/parameters/EventId.yaml
+post:
+  tags:
+    - reservations
+  operationId: createReservation
+  summary: 勉強会を予約する
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/NewReservation.yaml
+        examples:
+          basic:
+            value:
+              attendeeName: 山田花子
+  responses:
+    '201':
+      description: 作成した予約
+      headers:
+        Location:
+          description: 作成した予約の URL
+          required: true
+          schema:
+            type: string
+          example: /reservations/rsv_1
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/Reservation.yaml
+          examples:
+            created:
+              value:
+                id: rsv_1
+                eventId: evt_1
+                attendeeName: 山田花子
+                status: reserved
+                cancelledAt: null
+    '401':
+      $ref: ../components/responses/Unauthorized.yaml
+    '403':
+      $ref: ../components/responses/Forbidden.yaml
+      description: この勉強会を予約する権限がない
+    '404':
+      $ref: ../components/responses/NotFound.yaml
+      description: 勉強会がない
+    '409':
+      description: 予約できない状態
+      content:
+        application/problem+json:
+          schema:
+            $ref: ../components/schemas/Problem.yaml
+          examples:
+            eventFull:
+              summary: 満席
+              value:
+                type: https://example.com/problems/event-full
+                title: Event is full
+                status: 409
+                detail: 定員に達しました
+            alreadyReserved:
+              summary: 予約ずみ
+              value:
+                type: https://example.com/problems/already-reserved
+                title: Already reserved
+                status: 409
+                detail: すでに申し込んでいます
+    '422':
+      $ref: ../components/responses/ValidationError.yaml
+    '429':
+      $ref: ../components/responses/TooManyRequests.yaml
+    default:
+      $ref: ../components/responses/UnexpectedError.yaml

@@ -1,0 +1,18 @@
+description: 認証が必要、またはトークンが無効
+headers:
+  WWW-Authenticate:
+    description: 認証の方式
+    required: true
+    schema:
+      type: string
+    example: Bearer realm="example"
+content:
+  application/problem+json:
+    schema:
+      $ref: ../schemas/Problem.yaml
+    examples:
+      unauthorized:
+        value:
+          type: about:blank
+          title: Unauthorized
+          status: 401
